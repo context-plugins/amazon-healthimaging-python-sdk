@@ -1,0 +1,16 @@
+from enum import Enum
+from typing import Annotated, TypeAlias
+
+from ...core import open_enum_validator
+
+
+class SortOrder(str, Enum):
+    """The sort order for search criteria."""
+
+    ASC = "ASC"
+    DESC = "DESC"
+
+    __str__ = str.__str__
+
+
+SortOrderOrStr: TypeAlias = Annotated[SortOrder | str, open_enum_validator(SortOrder)]
